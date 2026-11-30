@@ -1,0 +1,70 @@
+-- Programa sintaticamente correto, mas com erros semânticos (um grupo por função)
+
+[ numero Dobro [ numero xx ] : [ xx . 2 ] ]
+
+-- 1. função redeclarada
+[ numero Dobro [ numero yy ] : [ yy + yy ] ]
+
+-- 2. parâmetro declarado duas vezes na mesma função
+[ numero Repetido [ numero aa | booleano aa ] : [ 1 ] ]
+
+-- 3. corpo incompatível com o tipo de retorno
+[ booleano Retorno [ numero aa ] : [ aa + 1 ] ]
+
+-- 4. identificador, constante e função não declarados
+[ numero NaoDeclarados [ numero aa ] :
+    [ bb + XX + Inexistente [ aa ] ]
+]
+
+-- 5. operadores aplicados a tipos errados
+[ numero Operadores [ numero aa | booleano bb ] :
+    [[
+        [ numero SOMA [ aa + bb ] ]
+        [ booleano LOGICO [ aa ^ bb ] ]
+        [ booleano COMP [ aa == bb ] ]
+        [ booleano REL [ bb << aa ] ]
+        [ booleano NEG [ ¬aa ] ]
+        [ numero MENOS [ -bb ] ]
+        [ numero DIV [ aa / 0 ] ]
+        SOMA
+    ]]
+]
+
+-- 6. constantes: tipo errado, uso antes da declaração e redeclaração no mesmo bloco
+[ numero Constantes [ ] :
+    [[
+        [ numero AA [ V ] ]
+        [ numero BB [ CC + 1 ] ]
+        [ numero CC [ 2 ] ]
+        [ numero CC [ 3 ] ]
+        CC
+    ]]
+]
+
+-- 7. guardas: condição não booleana e resultados de tipos diferentes
+[ numero Guardas [ numero aa ] :
+    [[
+        || aa = 1
+        || aa >> 0 = V
+        || # = 0
+    ]]
+]
+
+-- 8. chamadas: quantidade e tipos dos argumentos
+[ numero Aplica [ numero Op [ numero ] | numero valor ] : [ Op [ valor ] ] ]
+[ numero Soma [ numero aa | numero bb ] : [ aa + bb ] ]
+
+[ numero Chamadas [ numero aa ] :
+    [[
+        [ numero UM [ Dobro [ aa | aa ] ] ]
+        [ numero DOIS [ Dobro [ V ] ] ]
+        [ numero TRES [ Aplica [ Soma | 1 ] ] ]
+        [ numero QUATRO [ Aplica [ aa | 1 ] ] ]
+        [ numero CINCO [ Dobro [ Soma ] ] ]
+        UM + DOIS + TRES + QUATRO + CINCO
+    ]]
+]
+
+-- 9. mais de uma função de entrada e função de entrada com parâmetros
+++ [ numero Principal [ ] : [ 0 ] ]
+++ [ numero Outra [ numero aa ] : [ aa ] ]
