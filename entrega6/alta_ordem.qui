@@ -1,0 +1,45 @@
+-- Exemplo para o gerador de codigo: guardas e blocos DENTRO de expressoes,
+-- funcoes de alta ordem aninhadas, recursao e ponto de entrada booleano.
+
+-- fatorial recursivo
+[ numero Fatorial [ numero nn ] :
+    [[
+        || nn << 2 = 1
+        || # = nn . Fatorial [ nn - 1 ]
+    ]]
+]
+
+[ numero Quadrado [ numero xx ] : [ xx ´ 2 ] ]
+
+[ numero Somar [ numero aa | numero bb ] : [ aa + bb ] ]
+
+-- recebe uma funcao que recebe outra funcao
+[ numero AplicaEmTres [ numero Op [ numero ] ] : [ Op [ 3 ] ] ]
+
+[ numero Repassa [ numero Aplicador [ numero Fn [ numero ] ] | numero Op [ numero ] ] :
+    [ Aplicador [ Op ] ]
+]
+
+-- "int" e "for" sao palavras reservadas do Java (o gerador renomeia)
+[ numero Reservadas [ numero int | numero for ] : [ int - for ] ]
+
+-- guarda dentro de uma soma (vira operador ternario)
+-- e bloco dentro de uma expressao (vira lambda)
+[ numero Misto [ numero xx ] :
+    [ [ || xx >> 0 = xx || # = -xx ] + [ [ numero METADE [ xx / 2 ] ] METADE . 2 ] ]
+]
+
+++ [ booleano Principal [ ] :
+    [[
+        [ numero FAT [ Fatorial [ 5 ] ] ]
+        [ numero NOVE [ Repassa [ AplicaEmTres | Quadrado ] ] ]
+        [ numero RESTO [ 17 \ 5 ] ]
+        [ numero DIVINT [ 17 // 5 ] ]
+        [ numero MISTO [ Misto [ -4 ] ] ]
+        [ numero RES [ Reservadas [ 10 | 4 ] ] ]
+        [ booleano TUDOCERTO [
+            FAT == 120 ^ NOVE == 9 ^ RESTO == 2 ^ DIVINT == 3 ^ MISTO == 0 ^ RES == 6
+        ] ]
+        TUDOCERTO ^ Somar [ 0b11 | 2,5 ] == 5,5
+    ]]
+]

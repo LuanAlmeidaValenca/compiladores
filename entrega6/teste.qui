@@ -1,0 +1,44 @@
+-- Programa semanticamente correto que exercita as regras da etapa 5
+-- (o corpo da função fica entre [ ]; guardas e blocos têm seus próprios [ ])
+
+[ booleano EhPotenciaDeDois [ numero valor ] :
+    [[
+        || valor == 1 = V
+        || valor << 1 = F
+        || <valor \ 2> >> 0 = F
+        || # = EhPotenciaDeDois [ valor // 2 ]
+    ]]
+]
+
+[ numero Dobro [ numero xx ] : [ xx . 2 ] ]
+
+[ numero Soma [ numero aa | numero bb ] : [ aa + bb ] ]
+
+-- funções de alta ordem: recebem uma função como parâmetro
+[ numero AplicaDuasVezes [ numero Op [ numero ] | numero valor ] :
+    [ Op [ Op [ valor ] ] ]
+]
+
+[ numero Combina [ numero Op [ numero | numero ] | numero aa | numero bb ] :
+    [ Op [ aa | bb ] ]
+]
+
+[ booleano Entre [ numero xx | numero minimo | numero maximo ] :
+    [ ¬<xx << minimo> ^ ¬<xx >> maximo> ]
+]
+
+++ [ numero Principal [ ] :
+    [[
+        [ numero BASE [ 0b1000 ] ]
+        [ numero QUAD [ AplicaDuasVezes [ Dobro | BASE ] ] ]
+        [ booleano OK [ EhPotenciaDeDois [ QUAD ] v Entre [ QUAD | 0 | 100 ] ] ]
+        [
+            || OK = [
+                -- bloco aninhado: esta BASE oculta a BASE externa (regra do aninhamento mais próximo)
+                [ numero BASE [ Combina [ Soma | QUAD | -3 ] ] ]
+                BASE ´ 2 - <10 // 3> + 2,5
+            ]
+            || # = BASE
+        ]
+    ]]
+]
